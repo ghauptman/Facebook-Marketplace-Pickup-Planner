@@ -1,68 +1,45 @@
-MARKETPLACE PICKUP PLANNER
+# Marketplace Pickup Planner
 
-Install on desktop Chrome
-1. Extract the ZIP and keep the Marketplace-Pickup-Planner folder.
-2. Open chrome://extensions and turn on Developer mode.
-3. Click Load unpacked and choose the Marketplace-Pickup-Planner folder
-   containing manifest.json. Pin Marketplace Pickup Planner from Chrome's
-   extensions menu so you can click its icon easily.
+**Version 2.3.8 · Desktop Chrome**
 
-Import saved listings
-1. In the same Chrome profile where you use Facebook, open
-   https://www.facebook.com/marketplace/you/saved/
-2. Click the extension icon on that tab. Leave the tab open while it scrolls.
-   The planner opens in a new tab when the scan finishes.
-3. Check imported titles and locations. The scanner reads Marketplace links
-   on the rendered Saved page. If Facebook paginates or uses a different card
-   layout, load more and scan again. When a scan completes, the planner drops
-   listings absent from Marketplace Saved and keeps your edits for listings
-   still saved. If the scan appears incomplete, it keeps previous listings.
-4. Scan again to refresh listing status. Only listings marked Sold on
-   Facebook's Saved listing cards appear together in Sold listings below
-   the main groups.
-5. Scan again to add thumbnail photos to existing listings. The planner uses
-   the first image it finds on each Saved listing card. If the image is
-   missing or stops loading, the row shows No photo. Rescan to refresh photos.
+Import your saved Facebook Marketplace listings, group them by pickup area, and compare pickups before opening a route in Google Maps.
 
-Compare pickups
-- Enter a pickup address or town and state for each route stop.
-- Select up to five listings to open one drive in list order. The start ZIP
-  defaults to 21030. You can replace it with another ZIP or a street address,
-  or clear it to start the route at your first selected pickup.
+## Install or update
 
-Facebook may show only an approximate town. Confirm pickup addresses with
-sellers before driving. This extension stores the imported listing data in
-your Chrome profile. It reads Facebook only when you click its icon on the
-Saved page. Opening Google Maps passes the selected locations to Google.
+1. Extract `Marketplace-Pickup-Planner.zip`.
+2. For a first install, open `chrome://extensions`, turn on **Developer mode**, and click **Load unpacked**. Select the extracted folder containing `manifest.json`.
+3. For an update, overwrite the files in the folder Chrome already uses. Keep the existing extension installed to preserve saved data. At `chrome://extensions`, click **Reload** on Marketplace Pickup Planner and verify version **2.3.8**. Close any old planner tab.
+4. Pin Marketplace Pickup Planner from Chrome’s extensions menu for easy access.
 
-Browse by state and area
-- The main view automatically groups imported locations, such as Maryland >
-  Cockeysville and Pennsylvania > York. Towns of the same name in different
-  states have separate groups.
-- Listings without a recognized town and state appear under Location unknown.
-  Enter a town and state in Pickup location to group the listing. Updating
-  the pickup location to coordinates keeps its previously assigned group.
-- Use Plan a route in the left sidebar to open Google Maps.
+## Sync your saved listings
 
-Upgrade an existing install
-Overwrite the files in the existing extension folder so the updated
-manifest.json is at the same path. Keep the existing extension installed to
-preserve its stored listings and pickup locations. Open chrome://extensions,
-click Reload on Marketplace Pickup Planner, and check that it shows version
-2.3.8. Close any old planner tab and reopen it from the extension icon.
+1. In the Chrome profile you use for Facebook, open [Marketplace Saved](https://www.facebook.com/marketplace/you/saved/).
+2. Click the **Marketplace Pickup Planner** icon while the Facebook Saved tab is active. Leave that tab open while the extension scrolls. The planner opens when the scan finishes.
+3. Check the sync message at the top. A complete scan adds new listings and removes planner entries absent from Facebook Saved. Your title and pickup-location edits are kept for listings that are still saved.
 
-Remove a saved listing
-- Click Remove and confirm to unsave that item on Facebook and remove it
-  from the planner. Chrome may ask for permission to access Facebook.
-- If the planner cannot verify Facebook's save status, it opens the listing
-  and keeps the planner entry. Check the item's save control on Facebook,
-  unsave it if needed, then retry Remove in the planner.
+If the scan times out, finds a button for more listings, or cannot confirm that an empty page really is empty, it keeps your previous entries. Load any remaining items and scan again.
 
+The planner groups listings by state and area. Listings marked **Sold** appear together below the main groups. The thumbnail comes from the first image the scanner finds on the saved card.
 
-Compare pickup distances
-Check two to five listings and click Calculate distances in the left sidebar.
-Five listings produce ten comparisons. Enter a U.S. town and state, ZIP,
-or full street address in Pickup location. The planner looks up the selected
-locations online and displays straight-line distances in place. Town and ZIP
-distances are approximate. Open-Meteo looks up towns and ZIPs, and the U.S.
-Census Geocoder looks up street addresses.
+## Plan pickups
+
+- Edit **Pickup location** with a town and state or a confirmed meetup address. Listings without a recognized town and state appear under **Location unknown**.
+- Select up to five listings and click **Open selected pickups in Google Maps**. Stops follow the planner’s selection list order. The start ZIP defaults to **21030**. Change it to your starting location or clear it to start from the first pickup.
+- To compare pairs, select two to five listings and click **Calculate distances**. This shows approximate straight-line distances, while Google Maps shows driving routes.
+
+## Remove a listing
+
+Click **Remove** and confirm to unsave the listing on Facebook and remove it from the planner. Chrome may ask for Facebook access. If the extension cannot verify the change, it opens the listing for you to check. You can also unsave the item directly on Facebook and run a new sync.
+
+## Troubleshooting
+
+| Symptom | What to do |
+| --- | --- |
+| Old listings still appear | Check the scan message. If it says previous entries were kept, load more listings on Facebook if available, then scan again from the Saved tab. |
+| A row says **No photo** | Rescan after the photos load on Facebook Saved. The placeholder appears if the scanner cannot find the photo or its URL fails to load. |
+| A title appears as a period | Edit it in the **Title** field. The planner preserves saved title edits across scans. |
+| Remove reports a manifest permission error | Verify that Chrome is running version 2.3.8, reload the extension, and reopen the planner. |
+
+## Where listing data goes
+
+The planner stores imported listing details and your edits in your Chrome profile. Listing photos load from Facebook’s image servers. Opening a route sends the chosen stops to Google Maps. Distance comparisons send pickup locations to Open-Meteo or the U.S. Census Geocoder.
