@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Marketplace Pickup Planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f2;color:#182923;font:16px/1.5 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:36px 18px}h1,h2{line-height:1.2}section{background:white;border:1px solid #d5ded9;border-radius:14px;margin:18px 0;padding:20px}a{color:#145b46}input,button{font:inherit;padding:6px 10px;border:1px solid #9eaea6;border-radius:7px;color:inherit;background:white}button{cursor:pointer}button.primary{background:#145b46;color:white}button:disabled{opacity:.55;cursor:default}label{display:inline-block;margin:4px 8px 4px 0}li{margin:7px 0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:9px 0;border-bottom:1px solid #e4ebe7;padding-bottom:9px}.row input[type=text]{flex:1;min-width:180px}.muted{color:#43594f}summary{cursor:pointer}.state{border-top:2px solid #d5ded9;margin-top:24px}.area-title{margin-bottom:6px}.field{display:flex;flex:1;min-width:175px;flex-direction:column;gap:4px;font-size:14px}.field input{width:100%;min-width:0!important}table{width:100%;margin-top:14px;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid #d5ded9}.group-count{color:#43594f;font-weight:400;font-size:.8em}
+
+.thumbnail{display:grid;place-items:center;flex:0 0 64px;height:64px;overflow:hidden;border-radius:8px;background:#f1f5f2;color:#43594f;font-size:12px}
+.thumbnail img{display:block;width:64px;height:64px;object-fit:cover}
+
+.planner-layout{display:grid;grid-template-columns:clamp(345px,32vw,420px) minmax(0,1fr);gap:20px;align-items:start;margin-top:18px}
+.planner-content>section:first-child{margin-top:0}
+.route-panel{position:sticky;top:18px;max-height:calc(100dvh - 36px);overflow:auto}
+.route-panel section{margin:0;padding:16px}
+.route-panel section+section{margin-top:12px}
+#comparison-results{overflow-wrap:anywhere}
+#comparison-results th:last-child{white-space:nowrap}
+#comparison-results td:last-child{overflow-wrap:normal}
+.route-panel h2{margin-top:0}
+.route-panel label,.route-panel input,.route-panel button{display:block;width:100%}
+.route-panel button{margin-top:12px}
+@media(max-width:850px){
+  .planner-layout{grid-template-columns:minmax(0,1fr)}
+  .route-panel{position:static;max-height:none;overflow:visible}
+}
+</style></head>
+<body><main>
+<h1>Marketplace Pickup Planner</h1>
+<p role="status" id="status"></p>
+<a href="https://www.facebook.com/marketplace/you/saved/" target="_blank" rel="noopener">Open Marketplace Saved</a>
+<div class="planner-layout">
+<aside class="route-panel" aria-label="Pickup planning tools">
+<section aria-labelledby="route-heading">
+<h2 id="route-heading">Plan a route</h2>
+<label>Start address or ZIP (optional) <input id="start" value="21030"></label>
+<button id="route" class="primary">Open selected pickups in Google Maps</button>
+<p class="muted">Check up to five saved listings. Maps opens them in list order and shows driving distances. Use a seller-confirmed meetup location for the actual trip.</p>
+</section>
+<section aria-labelledby="comparison-heading">
+<h2 id="comparison-heading">Compare pickup distances</h2>
+<p class="muted">Check two to five listings. Use a U.S. town and state, ZIP, or street address in Pickup location. Town and ZIP distances are approximate.</p>
+<p id="comparison-count" aria-live="polite"></p>
+<ul id="comparison-list" hidden></ul>
+<button id="compare" class="primary" disabled>Calculate distances</button>
+<p class="muted">Lookup sends the selected pickup locations to Open-Meteo or the U.S. Census Geocoder.</p>
+<div id="comparison-results" aria-live="polite"></div>
+</section>
+</aside>
+<div class="planner-content">
+<section>
+<h2>Saved listings by state and area</h2>
+<p id="group-summary" class="muted"></p>
+<p class="muted">For a missing location, enter a town and state in Pickup location, such as Cockeysville, MD.</p>
+<div id="items"></div>
+</section>
+<section id="sold-section" aria-labelledby="sold-heading" hidden>
+<h2 id="sold-heading">Sold listings</h2>
+<div id="sold-items"></div>
+</section>
+
+</div>
+</div>
+</main><script src="areas.js"></script><script src="unsave.js"></script><script src="locations.js"></script><script src="planner.js"></script></body></html>

@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Marketplace Pickup Planner",
+  "version": "2.3.8",
+  "description": "Group saved Marketplace listings by state and area.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "scan.js"
+  },
+  "action": {
+    "default_title": "Scan Marketplace or open pickup planner"
+  },
+  "optional_host_permissions": [
+    "https://www.facebook.com/*"
+  ],
+  "host_permissions": [
+    "https://geocoding-api.open-meteo.com/*",
+    "https://geocoding.geo.census.gov/*"
+  ]
+}
